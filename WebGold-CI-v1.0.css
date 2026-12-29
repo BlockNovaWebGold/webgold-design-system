@@ -1,0 +1,34 @@
+/* WebGold CI v1.0 — shared dark theme tokens, 2026-12-22.
+   Load these centrally. App-specific CSS may compose tokens without redefining brand colors. */
+:root {
+  color-scheme: dark;
+  --wg-midnight-navy: #06152D;
+  --wg-deep-navy: #102B50;
+  --wg-electric-cyan: #00C8F0;
+  --wg-royal-gold: #D4AF37;
+  --wg-champagne-gold: #FFD76A;
+  --wg-platinum-white: #F8FAFF;
+  --wg-bg: var(--wg-midnight-navy);
+  --wg-surface: var(--wg-deep-navy);
+  --wg-text: var(--wg-platinum-white);
+  --wg-text-muted: #B7C7DB;
+  --wg-border: #39597D;
+  --wg-control-border: #6C89A8;
+  --wg-primary-bg: var(--wg-royal-gold);
+  --wg-primary-text: var(--wg-midnight-navy);
+  --wg-primary-hover: var(--wg-champagne-gold);
+  --wg-identity: var(--wg-electric-cyan);
+  --wg-focus: var(--wg-electric-cyan);
+  --wg-success: #56D8A0;
+  --wg-error: #FF808B;
+  --wg-warning: var(--wg-champagne-gold);
+  --wg-info: var(--wg-electric-cyan);
+  --wg-trade-buy: var(--wg-success);
+  --wg-trade-sell: var(--wg-error);
+  --wg-gold-gradient: linear-gradient(135deg, var(--wg-champagne-gold), var(--wg-royal-gold));
+  --wg-font: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  --wg-radius-control: 8px;
+  --wg-radius-card: 16px;
+  --wg-space-unit: 4px;
+  --wg-min-touch-target: 44px;
+}

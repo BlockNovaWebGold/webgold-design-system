@@ -1,0 +1,76 @@
+/* WebGold Design System v1.0 — load WebGold-CI-v1.0.css first.
+   Opt in with class="wg" on a root container. No application logic. */
+.wg {
+  --wg-xs:calc(2 * var(--wg-space-unit));
+  --wg-sm:calc(3 * var(--wg-space-unit));
+  --wg-md:calc(4 * var(--wg-space-unit));
+  --wg-lg:calc(6 * var(--wg-space-unit));
+  --wg-xl:calc(8 * var(--wg-space-unit));
+  --wg-section:calc(12 * var(--wg-space-unit));
+  --wg-gutter:var(--wg-md);
+  --wg-gap:var(--wg-sm);
+  --wg-feedback:150ms ease-out;
+  --wg-dialog-time:200ms ease-out;
+  color:var(--wg-text);
+  background:var(--wg-bg);
+  font:400 1rem/1.6 var(--wg-font);
+  overflow-wrap:anywhere;
+}
+.wg *, .wg *::before, .wg *::after {box-sizing:border-box}
+.wg :where(button,input,select,textarea){font:inherit;color:inherit}
+.wg :where(h1,h2,h3,p){margin:0}
+.wg h1,.wg h2,.wg h3,.wg-display{line-height:1.4;text-wrap:balance}
+.wg h1{font-size:1.75rem;font-weight:700}
+.wg h2{font-size:1.25rem;font-weight:600}
+.wg h3{font-size:1.125rem;font-weight:600}
+.wg .wg-display{font-size:2rem;font-weight:700}
+.wg .wg-muted{color:var(--wg-text-muted)}
+.wg .wg-caption{font-size:.875rem;line-height:1.5}
+.wg .wg-number{font-variant-numeric:tabular-nums}
+.wg a{color:var(--wg-info);text-underline-offset:.2em;text-decoration:underline}
+.wg :focus-visible{outline:3px solid var(--wg-focus);outline-offset:3px;box-shadow:0 0 0 3px var(--wg-bg)}
+.wg .wg-wrap{max-width:calc(1200px + 2 * var(--wg-gutter));padding-inline:var(--wg-gutter);margin-inline:auto}
+.wg .wg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--wg-gap)}
+.wg .wg-card,.wg dialog{background:var(--wg-surface);border:1px solid var(--wg-border);border-radius:var(--wg-radius-card);padding:var(--wg-md);color:var(--wg-text);min-width:0}
+.wg dialog{width:min(30rem,calc(100% - 32px));max-height:85dvh;overflow:auto;border-color:var(--wg-control-border)}
+.wg dialog::backdrop{background:color-mix(in srgb,var(--wg-bg) 72%,transparent)}
+.wg dialog[open]{animation:wg-appear var(--wg-dialog-time)}
+@keyframes wg-appear{from{opacity:0}to{opacity:1}}
+.wg .wg-btn,.wg .wg-input{
+  min-block-size:var(--wg-min-touch-target);min-inline-size:var(--wg-min-touch-target);
+  max-inline-size:100%;padding:var(--wg-xs) var(--wg-md);
+  background:var(--wg-surface);border:1px solid var(--wg-control-border);
+  border-radius:var(--wg-radius-control);color:var(--wg-text);
+  transition:background-color var(--wg-feedback),border-color var(--wg-feedback);
+}
+.wg .wg-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--wg-xs);cursor:pointer;font-weight:600;line-height:1.5;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.wg .wg-btn:hover{border-color:var(--wg-platinum-white)}
+.wg .wg-btn.wg-primary{background:var(--wg-primary-bg);color:var(--wg-primary-text);border-color:transparent;padding:var(--wg-sm) var(--wg-md)}
+.wg .wg-btn.wg-primary:hover{background:var(--wg-primary-hover)}
+.wg .wg-btn.wg-danger{background:var(--wg-error);color:var(--wg-primary-text);border-color:transparent}
+.wg .wg-btn:active:not(:disabled):not(:focus-visible){outline:2px solid currentColor;outline-offset:-5px}
+.wg .wg-btn:is(:disabled,[aria-disabled=true]){background:var(--wg-surface);color:var(--wg-text-muted);border-color:var(--wg-control-border);cursor:not-allowed}
+.wg .wg-input{background:var(--wg-bg);padding:var(--wg-sm);width:100%;font-size:1rem;line-height:1.5}
+.wg .wg-input::placeholder{color:var(--wg-text-muted);opacity:1}
+.wg .wg-input[aria-invalid=true]{border-color:var(--wg-error)}
+.wg .wg-verified{font-weight:600;color:var(--wg-identity)}
+.wg .wg-success{color:var(--wg-success)}
+.wg .wg-error{color:var(--wg-error)}
+.wg .wg-warning{color:var(--wg-warning)}
+.wg .wg-info{color:var(--wg-info)}
+.wg .wg-buy{color:var(--wg-trade-buy)}
+.wg .wg-sell{color:var(--wg-trade-sell)}
+@media(min-width:768px){
+ .wg{--wg-gutter:var(--wg-lg);--wg-gap:var(--wg-md)}
+ .wg h1{font-size:2rem}.wg h2{font-size:1.5rem}.wg .wg-display{font-size:3rem}
+ .wg .wg-display:lang(en){line-height:1.25}
+ .wg .wg-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .wg .wg-card,.wg dialog{padding:var(--wg-lg)}
+}
+@media(min-width:1024px){
+ .wg{--wg-gutter:var(--wg-xl);--wg-gap:var(--wg-lg)}
+ .wg .wg-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ .wg .wg-btn,.wg .wg-input,.wg dialog[open]{transition:none;animation:none}
+}
